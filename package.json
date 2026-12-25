@@ -1,0 +1,20 @@
+{
+  "name": "last-card",
+  "version": "1.0.0",
+  "description": "Game bài màu online cho tối đa 8 người",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "share": "node share.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "qrcode-generator": "^2.0.4",
+    "socket.io": "^4.8.4"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
