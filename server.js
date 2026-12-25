@@ -12,8 +12,9 @@ const PUB = path.join(__dirname, 'public');
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon' };
 
 // Địa chỉ để bạn bè vào: link công khai (npm run share) hoặc IP mạng LAN
-let publicUrl = process.env.PUBLIC_URL || '';
+let publicUrl = process.env.PUBLIC_URL || process.env.RENDER_EXTERNAL_URL || '';
 function lanUrl() {
+  if (process.env.RENDER) return '';
   for (const list of Object.values(os.networkInterfaces())) {
     for (const a of list || []) {
       if (a.family === 'IPv4' && !a.internal && !a.address.startsWith('169.254')) return `http://${a.address}:${PORT}`;
